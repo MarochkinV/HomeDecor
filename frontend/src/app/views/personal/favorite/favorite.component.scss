@@ -72,10 +72,18 @@
           display: flex;
           position: relative;
 
+          //Вариант_1
+          //.count {
+          //  position: absolute;
+          //  top: 0;
+          //  right: 170px;
+          //}
+
+          //Вариант_2
           .count {
             position: absolute;
-            top: 0;
-            right: 170px;
+            top: 10px;
+            right: 180px;
           }
 
           button {

@@ -10,19 +10,34 @@
     <div class="favorite-products" *ngIf="products && products.length > 0">
       <div class="favorite-product" *ngFor="let product of products">
         <div class="favorite-product-image"
-             [style.background-image]="'url(' + serverStaticPath + product.image + ')'"></div>
+             [style.background-image]="'url(' + serverStaticPath + product.image + ')'">
+        </div>
         <div class="favorite-product-name">{{ product.name }}</div>
         <div class="favorite-product-price">{{ product.price }} BYN</div>
 
-        <!--work_place 🔥-->
+
         <div class="favorite-product-action">
 
-          <div class="count">
-            <count-display *ngIf="product.countInCart && product.countInCart > 0" [count]="product.countInCart"></count-display>
+          <!--Вариант_1  так же прописаны собственные стили в favorite.component.scss-->
+<!--          <div class="count">-->
+<!--            <count-display *ngIf="product.countInCart && product.countInCart > 0" [count]="product.countInCart"></count-display>-->
+<!--          </div>-->
+
+
+          <!--Вариант_2 так же прописаны собственные стили в favorite.component.scss-->
+          <div class="count" *ngIf="product.countInCart && product.countInCart > 0">
+            <count-selector [count]="product.countInCart" (onCountChange)="updateCount(product, $event)"></count-selector>
           </div>
 
-          <button class="button" *ngIf="!product.countInCart" (click)="addToCart(product)">В корзину</button>
-          <button class="button button-transparent button-in-cart" *ngIf="product.countInCart"
+          <!-- Кнопки управления корзиной -->
+          <button class="button"
+                  *ngIf="!product.countInCart"
+                  (click)="addToCart(product)">
+            В корзину
+          </button>
+
+          <button class="button button-transparent button-in-cart"
+                  *ngIf="product.countInCart"
                   (click)="removeFromCart(product)">
             <span>В корзине</span>
             <span>Удалить</span>

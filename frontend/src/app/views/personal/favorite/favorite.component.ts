@@ -1,10 +1,10 @@
-import {Component, OnInit} from '@angular/core';
-import {FavoriteService} from "../../../shared/services/favorite.service";
-import {DefaultResponseType} from "../../../../types/default-response.type";
-import {FavoriteType} from "../../../../types/favorite.type";
-import {environment} from "../../../../environments/environment";
-import {CartService} from "../../../shared/services/cart.service";
-import {CartType} from "../../../../types/cart.type";
+import { Component, OnInit } from '@angular/core';
+import { FavoriteService } from "../../../shared/services/favorite.service";
+import { DefaultResponseType } from "../../../../types/default-response.type";
+import { FavoriteType } from "../../../../types/favorite.type";
+import { environment } from "../../../../environments/environment";
+import { CartService } from "../../../shared/services/cart.service";
+import { CartType } from "../../../../types/cart.type";
 
 interface FavoriteWithCart extends FavoriteType {
   countInCart?: number;
@@ -22,8 +22,7 @@ export class FavoriteComponent implements OnInit {
   constructor(
     private favoriteService: FavoriteService,
     private cartService: CartService,
-  ) {
-  }
+  ) {}
 
   ngOnInit(): void {
     this.loadFavorites();
@@ -60,6 +59,18 @@ export class FavoriteComponent implements OnInit {
 
         product.countInCart = 0;
       });
+  }
+
+  updateCount(product: FavoriteWithCart, value: number): void {
+    if (product.countInCart) {
+      this.cartService.updateCart(product.id, value)
+        .subscribe((data: CartType | DefaultResponseType) => {
+          if ((data as DefaultResponseType).error !== undefined) {
+            throw new Error((data as DefaultResponseType).message);
+          }
+          product.countInCart = value;
+        });
+    }
   }
 
   private loadFavorites(): void {
