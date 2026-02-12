@@ -1,0 +1,19 @@
+.count-display {
+  border: 1px solid #6CAC72;
+  border-radius: 5px;
+  box-sizing: border-box;
+  width: 62px;
+  height: 51px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  .count-display-value {
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 18px;
+    color: #202B21;
+  }
+}

@@ -8,17 +8,18 @@ import {CategoryFilterComponent} from './components/category-filter/category-fil
 import {CountSelectorComponent} from './components/count-selector/count-selector.component';
 import {LoaderComponent} from './components/loader/loader.component';
 import {MatProgressSpinnerModule} from "@angular/material/progress-spinner";
+import { CountDisplayComponent } from './components/count-display/count-display.component';
 
 
 @NgModule({
-  declarations: [PasswordRepeatDirective, ProductCardComponent, CategoryFilterComponent, CountSelectorComponent, LoaderComponent],
+  declarations: [PasswordRepeatDirective, ProductCardComponent, CategoryFilterComponent, CountSelectorComponent, LoaderComponent, CountDisplayComponent],
   imports: [
     CommonModule,
     MatProgressSpinnerModule,
     RouterModule,
     FormsModule,
   ],
-  exports: [PasswordRepeatDirective, ProductCardComponent, CategoryFilterComponent, CountSelectorComponent, LoaderComponent]
+  exports: [PasswordRepeatDirective, ProductCardComponent, CategoryFilterComponent, CountSelectorComponent, LoaderComponent, CountDisplayComponent,]
 })
 export class SharedModule {
 }

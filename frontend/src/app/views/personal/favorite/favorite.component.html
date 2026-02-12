@@ -9,14 +9,24 @@
 
     <div class="favorite-products" *ngIf="products && products.length > 0">
       <div class="favorite-product" *ngFor="let product of products">
-        <div class="favorite-product-image" style="background-image: url({{serverStaticPath + product.image}})"></div>
+        <div class="favorite-product-image"
+             [style.background-image]="'url(' + serverStaticPath + product.image + ')'"></div>
         <div class="favorite-product-name">{{ product.name }}</div>
         <div class="favorite-product-price">{{ product.price }} BYN</div>
 
         <!--work_place 🔥-->
         <div class="favorite-product-action">
 
-          <button class="button" routerLink="/product/{{product.url}}">Открыть</button>
+          <div class="count">
+            <count-display *ngIf="product.countInCart && product.countInCart > 0" [count]="product.countInCart"></count-display>
+          </div>
+
+          <button class="button" *ngIf="!product.countInCart" (click)="addToCart(product)">В корзину</button>
+          <button class="button button-transparent button-in-cart" *ngIf="product.countInCart"
+                  (click)="removeFromCart(product)">
+            <span>В корзине</span>
+            <span>Удалить</span>
+          </button>
         </div>
 
         <div class="favorite-product-remove" (click)="removeFromFavorites(product.id)">

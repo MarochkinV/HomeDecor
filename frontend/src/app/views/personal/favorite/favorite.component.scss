@@ -27,6 +27,7 @@
     }
 
     .favorite-products {
+
       .favorite-product {
         display: flex;
         align-items: center;
@@ -67,9 +68,22 @@
           color: $grey-text-color;
         }
 
-        .favorite-product-action button {
-          width: 160px;
+        .favorite-product-action {
+          display: flex;
+          position: relative;
+
+          .count {
+            position: absolute;
+            top: 0;
+            right: 170px;
+          }
+
+          button {
+            width: 160px;
+            margin-left: 10px;
+          }
         }
+
 
         .favorite-product-remove {
           margin-left: 60px;

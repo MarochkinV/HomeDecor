@@ -1,5 +1,3 @@
-import * as buffer from "node:buffer";
-
 export type ProductType = {
   id: string,
   name: string,
